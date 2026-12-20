@@ -1,0 +1,49 @@
+<!-- Logo: un controller legato con un nastro, come un pacco regalo. Da qui si genera app.ico (tools/make-icon.ps1). -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <DrawingImage x:Key="Logo">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <!-- Sfondo -->
+        <GeometryDrawing>
+          <GeometryDrawing.Geometry>
+            <RectangleGeometry Rect="0,0,256,256" RadiusX="58" RadiusY="58" />
+          </GeometryDrawing.Geometry>
+          <GeometryDrawing.Brush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+              <GradientStop Color="#1FA58B" Offset="0" />
+              <GradientStop Color="#07483D" Offset="1" />
+            </LinearGradientBrush>
+          </GeometryDrawing.Brush>
+        </GeometryDrawing>
+
+        <!-- Controller -->
+        <GeometryDrawing Brush="#F6FBF9"
+                         Geometry="M82,96 H174 C208,96 222,120 229,152 L238,194 C243,222 212,236 194,216 L170,188 H86 L62,216 C44,236 13,222 18,194 L27,152 C34,120 48,96 82,96 Z" />
+
+        <!-- Croce direzionale e pulsanti -->
+        <GeometryDrawing Brush="#0B5A4C"
+                         Geometry="M64,122 H80 V136 H94 V152 H80 V166 H64 V152 H50 V136 H64 Z" />
+        <GeometryDrawing Brush="#0B5A4C">
+          <GeometryDrawing.Geometry>
+            <GeometryGroup>
+              <EllipseGeometry Center="172,156" RadiusX="11" RadiusY="11" />
+              <EllipseGeometry Center="198,132" RadiusX="11" RadiusY="11" />
+            </GeometryGroup>
+          </GeometryDrawing.Geometry>
+        </GeometryDrawing>
+
+        <!-- Nastro e fiocco -->
+        <GeometryDrawing Brush="#FF8A5C" Geometry="M114,92 H142 V188 H114 Z" />
+        <GeometryDrawing Brush="#FF8A5C"
+                         Geometry="M128,94 C112,44 58,24 56,58 C54,88 96,98 128,94 Z M128,94 C144,44 198,24 200,58 C202,88 160,98 128,94 Z" />
+        <GeometryDrawing Brush="#D9592A">
+          <GeometryDrawing.Geometry>
+            <RectangleGeometry Rect="112,74,32,32" RadiusX="11" RadiusY="11" />
+          </GeometryDrawing.Geometry>
+        </GeometryDrawing>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+</ResourceDictionary>

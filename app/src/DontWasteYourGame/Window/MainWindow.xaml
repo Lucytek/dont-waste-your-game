@@ -1,0 +1,265 @@
+<Window x:Class="DontWasteYourGame.Window.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Don't Waste Your Game" Icon="/app.ico"
+        Width="1180" Height="820" MinWidth="900" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+
+  <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="VisibleIf" />
+
+    <!-- Logo del launcher, o la sua iniziale se il logo non c'è -->
+    <DataTemplate x:Key="BadgeTemplate">
+      <Grid Width="28" Height="28">
+        <Border x:Name="Initial" CornerRadius="6" Background="{StaticResource MutedBrush}" Visibility="Collapsed">
+          <TextBlock Text="{Binding Letter}" Foreground="{StaticResource OnAccentBrush}" FontSize="14" FontWeight="Bold"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <Image Source="{Binding Logo, Mode=OneTime}" RenderOptions.BitmapScalingMode="HighQuality" />
+      </Grid>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Logo}" Value="{x:Null}">
+          <Setter TargetName="Initial" Property="Visibility" Value="Visible" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Prezzo: "Gratis" e il prezzo pieno barrato -->
+    <DataTemplate x:Key="PriceTemplate">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Gratis" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding OriginalPrice}" Foreground="{StaticResource MutedBrush}" TextDecorations="Strikethrough"
+                   Margin="8,0,0,0" AutomationProperties.Name="{Binding OriginalPrice, StringFormat=invece di {0}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <!-- Gioco in evidenza -->
+    <DataTemplate x:Key="HeroTemplate">
+      <Border CornerRadius="12" Margin="0,0,16,16" Background="{StaticResource HeroBrush}"
+              BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="280" />
+            <ColumnDefinition Width="*" MaxWidth="460" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Margin="26,22" VerticalAlignment="Center">
+            <TextBlock Text="{Binding HeroLabel}" Foreground="{StaticResource UrgentBrush}" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding Title}" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" MaxHeight="84"
+                       TextTrimming="CharacterEllipsis" Margin="0,4,0,8" />
+            <StackPanel Orientation="Horizontal">
+              <ContentControl Content="{Binding Badge}" ContentTemplate="{StaticResource BadgeTemplate}" Focusable="False" />
+              <TextBlock Text="{Binding Launcher}" VerticalAlignment="Center" Margin="8,0,16,0" />
+              <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PriceTemplate}" Focusable="False"
+                              VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding DeadlineWithTimeLeft}" TextWrapping="Wrap" Margin="0,10,0,18" />
+            <StackPanel Orientation="Horizontal">
+              <Button Content="Riscatta" Command="{Binding Open}" Style="{StaticResource PrimaryButton}" MinWidth="120"
+                      Margin="0,0,8,0" AutomationProperties.Name="{Binding Title, StringFormat=Riscatta {0}}" />
+              <Button Content="{Binding ToggleText}" Command="{Binding ToggleClaimed}" MinWidth="100" BorderBrush="{StaticResource MutedBrush}"
+                      AutomationProperties.HelpText="{Binding Title}" />
+            </StackPanel>
+          </StackPanel>
+          <Border Grid.Column="1" MinHeight="256" CornerRadius="0,11,11,0">
+            <Border.Background>
+              <ImageBrush ImageSource="{Binding Image, Mode=OneTime}" Stretch="UniformToFill" />
+            </Border.Background>
+          </Border>
+        </Grid>
+      </Border>
+    </DataTemplate>
+
+    <!-- Riga compatta per gli altri giochi che scadono oggi -->
+    <DataTemplate x:Key="EndingTemplate">
+      <Button Width="264" Margin="0,0,16,0" Padding="8" Command="{Binding Open}" HorizontalContentAlignment="Stretch"
+              Background="{StaticResource SurfaceBrush}" AutomationProperties.Name="{Binding Title, StringFormat=Riscatta {0}}">
+        <DockPanel>
+          <Border Width="84" Height="48" CornerRadius="5">
+            <Border.Background>
+              <ImageBrush ImageSource="{Binding Image, Mode=OneTime}" Stretch="UniformToFill" />
+            </Border.Background>
+          </Border>
+          <StackPanel Margin="12,0,4,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Deadline}" Foreground="{StaticResource UrgentBrush}" FontSize="12"
+                       TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </DockPanel>
+      </Button>
+    </DataTemplate>
+
+    <!-- Scheda di un gioco -->
+    <DataTemplate x:Key="GameTemplate">
+      <Border x:Name="Card" Width="264" Margin="0,0,16,16" CornerRadius="10"
+              Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+        <StackPanel>
+          <Border Height="148" CornerRadius="9,9,0,0" Background="{StaticResource LineBrush}">
+            <Border CornerRadius="9,9,0,0">
+              <Border.Background>
+                <ImageBrush ImageSource="{Binding Image, Mode=OneTime}" Stretch="UniformToFill" />
+              </Border.Background>
+            </Border>
+          </Border>
+          <StackPanel Margin="14,12,14,14">
+            <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" FontSize="16" FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis" Margin="0,0,0,3" />
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PriceTemplate}" Focusable="False" />
+            <TextBlock x:Name="Deadline" Text="{Binding Deadline}" Foreground="{StaticResource MutedBrush}" />
+            <Grid Margin="0,12,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition />
+              </Grid.ColumnDefinitions>
+              <Button Content="Riscatta" Command="{Binding Open}" Style="{StaticResource PrimaryButton}"
+                      AutomationProperties.Name="{Binding Title, StringFormat=Riscatta {0}}" />
+              <Button Grid.Column="2" Content="{Binding ToggleText}" Command="{Binding ToggleClaimed}"
+                      AutomationProperties.HelpText="{Binding Title}" />
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding LastDay}" Value="True">
+          <Setter TargetName="Deadline" Property="Foreground" Value="{StaticResource UrgentBrush}" />
+          <Setter TargetName="Deadline" Property="FontWeight" Value="SemiBold" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding Claimed}" Value="True">
+          <Setter TargetName="Card" Property="Opacity" Value="0.6" />
+        </DataTrigger>
+        <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+          <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+        </Trigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Giochi di un launcher -->
+    <DataTemplate x:Key="GroupTemplate">
+      <StackPanel Margin="0,0,0,14">
+        <StackPanel x:Name="Header" Orientation="Horizontal" Margin="0,0,0,12">
+          <ContentControl Content="{Binding Badge}" ContentTemplate="{StaticResource BadgeTemplate}" Focusable="False"
+                          VerticalAlignment="Center" />
+          <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" Margin="10,0" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding CountText}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Cards}" ItemTemplate="{StaticResource GameTemplate}" Focusable="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </StackPanel>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding ShowName}" Value="False">
+          <Setter TargetName="Header" Property="Visibility" Value="Collapsed" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Voce della colonna di sinistra -->
+    <DataTemplate x:Key="TabTemplate">
+      <DockPanel x:Name="Row">
+        <ContentControl Content="{Binding Badge}" ContentTemplate="{StaticResource BadgeTemplate}" Focusable="False" />
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Foreground="{StaticResource MutedBrush}"
+                   VerticalAlignment="Center" />
+        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="10,0" />
+      </DockPanel>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Count}" Value="0">
+          <Setter TargetName="Row" Property="Opacity" Value="0.6" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="236" />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+
+    <!-- Launcher -->
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="12,18,12,16">
+        <DockPanel DockPanel.Dock="Top" Margin="8,0,8,22">
+          <Image Source="{StaticResource Logo}" Width="46" Height="46" />
+          <!-- Il nome, scritto come un logo -->
+          <Viewbox Margin="12,0,0,0" MaxHeight="50" HorizontalAlignment="Left" AutomationProperties.Name="Don't Waste Your Game">
+            <StackPanel TextElement.FontFamily="Segoe UI Black">
+              <TextBlock FontSize="20" LineHeight="22" LineStackingStrategy="BlockLineHeight"><Run Text="Don't" /> <Run Text="Waste" Foreground="{StaticResource UrgentBrush}" /></TextBlock>
+              <TextBlock Text="Your Game" FontSize="25" LineHeight="27" LineStackingStrategy="BlockLineHeight"
+                         Foreground="{StaticResource AccentBrush}" />
+            </StackPanel>
+          </Viewbox>
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="10,12,10,0">
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+          <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0">
+            <Run Text="Alcune offerte da" />
+            <Hyperlink Command="{Binding OpenGamerPower}" Foreground="{StaticResource AccentBrush}">GamerPower.com</Hyperlink>
+          </TextBlock>
+        </StackPanel>
+        <ListBox ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}"
+                 ItemTemplate="{StaticResource TabTemplate}" ItemContainerStyle="{StaticResource LauncherItem}"
+                 Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextBrush}"
+                 HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 AutomationProperties.Name="Launcher" />
+      </DockPanel>
+    </Border>
+
+    <!-- Giochi -->
+    <DockPanel Grid.Column="1">
+      <DockPanel DockPanel.Dock="Top" Margin="28,20,28,18">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <CheckBox Content="Mostra già presi" IsChecked="{Binding ShowClaimed}" VerticalAlignment="Center" Margin="0,0,18,0" />
+          <Button Content="{Binding RefreshText}" Command="{Binding Refresh}" MinWidth="96" />
+        </StackPanel>
+        <StackPanel Margin="0,0,16,0">
+          <TextBlock Text="{Binding Heading}" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding Summary}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
+                     AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+      </DockPanel>
+      <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel Margin="28,0,12,12">
+            <ContentControl Content="{Binding Hero}" Focusable="False">
+              <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                  <Setter Property="ContentTemplate" Value="{StaticResource HeroTemplate}" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Hero}" Value="{x:Null}">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </ContentControl.Style>
+            </ContentControl>
+            <StackPanel Margin="0,0,0,26" Visibility="{Binding HasEndingToday, Converter={StaticResource VisibleIf}}">
+              <TextBlock Text="Scadono oggi anche" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8" />
+              <ItemsControl ItemsSource="{Binding EndingToday}" ItemTemplate="{StaticResource EndingTemplate}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Groups}" ItemTemplate="{StaticResource GroupTemplate}" Focusable="False" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- Nessun gioco da mostrare -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="28,0,28,60"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource VisibleIf}}">
+          <Image Source="{StaticResource Logo}" Width="96" Height="96" Opacity="0.55" />
+          <TextBlock Text="Qui compariranno i prossimi giochi gratis." Foreground="{StaticResource MutedBrush}"
+                     FontSize="16" Margin="0,18,0,0" />
+        </StackPanel>
+      </Grid>
+    </DockPanel>
+  </Grid>
+</Window>

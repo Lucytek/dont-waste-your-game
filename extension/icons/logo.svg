@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#1fa58b"/>
+    <stop offset="1" stop-color="#07483d"/>
+  </linearGradient>
+  <rect width="256" height="256" rx="58" fill="url(#green)"/>
+  <!-- Controller -->
+  <path fill="#f6fbf9" d="M82 96H174C208 96 222 120 229 152L238 194C243 222 212 236 194 216L170 188H86L62 216C44 236 13 222 18 194L27 152C34 120 48 96 82 96Z"/>
+  <path fill="#0b5a4c" d="M64 122H80V136H94V152H80V166H64V152H50V136H64Z"/>
+  <circle cx="172" cy="156" r="11" fill="#0b5a4c"/>
+  <circle cx="198" cy="132" r="11" fill="#0b5a4c"/>
+  <!-- Nastro e fiocco -->
+  <path fill="#ff8a5c" d="M114 92H142V188H114Z"/>
+  <path fill="#ff8a5c" d="M128 94C112 44 58 24 56 58C54 88 96 98 128 94ZM128 94C144 44 198 24 200 58C202 88 160 98 128 94Z"/>
+  <rect x="112" y="74" width="32" height="32" rx="11" fill="#d9592a"/>
+</svg>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Lucytek">
+  <title>Don't Waste Your Game</title>
+  <link rel="icon" href="../icons/48.png">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/logo.svg" alt="" width="48" height="48">
+    <h1>Don't <span class="waste">Waste</span> <span class="your-game">Your Game</span></h1>
+    <button id="check" type="button">Aggiorna</button>
+  </header>
+
+  <nav id="launchers" aria-label="Launcher"></nav>
+
+  <main>
+    <h2 id="heading"></h2>
+    <p id="summary" role="status">Controllo i negozi…</p>
+
+    <div id="hero"></div>
+    <section id="ending" hidden>
+      <h3>Scadono oggi anche</h3>
+      <ul id="ending-games"></ul>
+    </section>
+    <div id="groups"></div>
+    <div id="empty" hidden>
+      <img src="../icons/logo.svg" alt="" width="80" height="80">
+      <p>Qui compariranno i prossimi giochi gratis.</p>
+    </div>
+    <button id="show-claimed" type="button" hidden></button>
+  </main>
+
+  <footer>
+    <span id="updated"></span>
+    <span id="linked"></span>
+    Alcune offerte sono raccolte da
+    <a href="https://www.gamerpower.com" target="_blank" rel="noopener noreferrer">GamerPower.com</a>.
+  </footer>
+
+  <template id="launcher-template">
+    <button class="launcher" type="button"><span class="name"></span> <span class="count"></span></button>
+  </template>
+
+  <template id="hero-template">
+    <article class="hero">
+      <div class="details">
+        <p class="label"></p>
+        <h3 class="title"></h3>
+        <p class="offer">
+          <span class="launcher-name"></span>
+          <span class="free">Gratis</span>
+          <span class="price"><span class="only-for-readers">invece di</span> <s class="full-price"></s></span>
+        </p>
+        <p class="deadline"></p>
+        <div class="actions">
+          <a class="claim" target="_blank" rel="noopener noreferrer">Riscatta</a>
+          <button class="toggle" type="button"></button>
+        </div>
+      </div>
+      <img class="cover" alt="">
+    </article>
+  </template>
+
+  <template id="ending-template">
+    <li>
+      <a target="_blank" rel="noopener noreferrer">
+        <img class="cover" alt="">
+        <span class="title"></span>
+        <span class="deadline"></span>
+      </a>
+    </li>
+  </template>
+
+  <template id="group-template">
+    <section class="group">
+      <h2><span class="name"></span> <span class="count"></span></h2>
+      <ul class="games"></ul>
+    </section>
+  </template>
+
+  <template id="game-template">
+    <li class="game">
+      <img class="cover" alt="">
+      <div class="details">
+        <h3 class="title"></h3>
+        <p class="offer">
+          <span class="free">Gratis</span>
+          <span class="price"><span class="only-for-readers">invece di</span> <s class="full-price"></s></span>
+        </p>
+        <p class="deadline"></p>
+      </div>
+      <div class="actions">
+        <a class="claim" target="_blank" rel="noopener noreferrer">Riscatta</a>
+        <button class="toggle" type="button"></button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="page.js"></script>
+</body>
+</html>

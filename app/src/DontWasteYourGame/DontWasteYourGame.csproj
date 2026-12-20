@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- .NET Framework 4.8 è già incluso in Windows 10 e 11: l'app è un solo file e non si installa nulla. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Altrimenti nell'eseguibile resterebbe scritta la cartella del PC su cui è stato compilato. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <Version>0.2.0</Version>
+    <Authors>Lucytek</Authors>
+    <Company>Lucytek</Company>
+    <Product>Don't Waste Your Game</Product>
+    <AssemblyTitle>Don't Waste Your Game</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <!-- Lettura del JSON; System.Web serve solo a compilarla. -->
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Resource Include="app.ico" />
+    <Resource Include="Window\stove.png" />
+  </ItemGroup>
+
+</Project>

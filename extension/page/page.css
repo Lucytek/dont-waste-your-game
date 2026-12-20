@@ -1,0 +1,161 @@
+/* Colori: chiari o scuri secondo il tema del browser. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f3f5f4, #151a19);
+  --surface: light-dark(#ffffff, #1f2625);
+  --text: light-dark(#18211f, #e9efed);
+  --muted: light-dark(#55635f, #9fb0ab);
+  --line: light-dark(#d5dcda, #34403d);
+  --accent: light-dark(#0b6b57, #5fd0b3);
+  --on-accent: light-dark(#ffffff, #10201c);
+  --urgent: light-dark(#a8380d, #ff9d73);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* Evita la barra orizzontale quando quella verticale toglie spazio al riquadro dell'icona. */
+html { overflow-x: hidden; scrollbar-gutter: stable; }
+
+body {
+  /* Il riquadro dell'icona si allarga fino a questa misura. */
+  min-width: 380px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--background);
+  color: var(--text);
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.title { overflow-wrap: anywhere; }
+.cover { background: var(--line); object-fit: cover; }
+
+/* Invisibile, ma letto da chi usa un lettore di schermo. */
+.only-for-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Intestazione, con il nome scritto come un logo */
+header { display: flex; align-items: center; gap: 12px; }
+header #check { margin-left: auto; }
+h1 { font: 900 1.2rem/1.1 "Segoe UI Black", "Segoe UI", system-ui, sans-serif; }
+h1 .waste { color: var(--urgent); }
+h1 .your-game { display: block; color: var(--accent); font-size: 1.5rem; }
+
+/* Pulsanti */
+.claim, button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.claim { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.claim:hover, button:hover { filter: brightness(1.08); border-color: var(--accent); }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+
+/* Launcher */
+#launchers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.launcher { display: flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px; border-radius: 9px; }
+.launcher .count { color: var(--muted); }
+.launcher[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); font-weight: 600; }
+.logo { flex: none; width: 24px; height: 24px; }
+span.logo { border-radius: 6px; background: var(--muted); color: var(--background); font-weight: 700; line-height: 24px; text-align: center; }
+
+#heading { margin-top: 18px; font-size: 1.4rem; line-height: 1.2; }
+#summary { margin-top: 2px; color: var(--muted); }
+
+/* Gioco in evidenza: sempre su fondo scuro, anche con il tema chiaro */
+.hero {
+  color-scheme: dark;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 460px);
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #17584b, #1b2e2a 75%);
+  color: var(--text);
+}
+.hero .details { align-self: center; padding: 24px 26px; }
+.hero .cover { width: 100%; height: 100%; min-height: 250px; max-height: 320px; }
+.hero .label { color: var(--urgent); font-weight: 600; }
+.hero .title { margin: 2px 0 8px; font-size: 1.9rem; line-height: 1.15; }
+.hero .deadline { margin: 8px 0 16px; }
+.hero .actions { max-width: 260px; }
+.hero .toggle { border-color: var(--muted); }
+
+.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.launcher-name { margin-right: 8px; }
+.free { color: var(--accent); font-weight: 600; }
+.price { color: var(--muted); }
+
+/* Altri giochi che scadono oggi */
+#ending { margin-top: 16px; }
+#ending h3 { margin-bottom: 6px; color: var(--muted); font-size: 1rem; font-weight: 400; }
+#ending-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+#ending a {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+#ending a:hover { border-color: var(--accent); }
+#ending .cover { grid-row: 1 / 3; width: 84px; height: 48px; border-radius: 5px; }
+#ending .title { align-self: end; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+#ending .deadline { color: var(--urgent); font-size: .88rem; }
+
+/* Giochi divisi per launcher */
+.group { margin-top: 26px; }
+.group h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 1.15rem; }
+.group .count { color: var(--muted); font-size: .95rem; font-weight: 400; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 16px; }
+.game {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.game:hover { border-color: var(--accent); }
+.game.claimed { opacity: .65; }
+.game .cover { width: 100%; aspect-ratio: 16 / 9; }
+.game .details { flex: 1; padding: 12px 14px 0; }
+.game .title { font-size: 1.05rem; line-height: 1.3; }
+.game .deadline { color: var(--muted); font-size: .92rem; }
+.game.last-day .deadline { color: var(--urgent); font-weight: 600; }
+.game .actions { padding: 12px 14px 14px; }
+.game .actions > * { padding-inline: 6px; }
+
+#empty { padding: 48px 0; color: var(--muted); text-align: center; }
+#empty img { opacity: .55; }
+#show-claimed { margin-top: 20px; }
+footer { margin-top: 24px; color: var(--muted); font-size: .88rem; }
+footer a { color: var(--accent); }
+
+/* Riquadro dell'icona: immagine sopra al gioco in evidenza, schede disposte in riga. */
+@media (max-width: 600px) {
+  #heading { font-size: 1.2rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero .cover { order: -1; height: 150px; min-height: 0; }
+  .hero .details { padding: 14px 16px 16px; }
+  .hero .title { font-size: 1.45rem; }
+  .hero .deadline { margin: 6px 0 12px; }
+  .hero .actions { max-width: none; }
+
+  .games { grid-template-columns: 1fr; gap: 10px; }
+  .game { display: grid; grid-template-columns: 116px 1fr; gap: 10px 12px; padding: 10px; }
+  .game .cover { border-radius: 6px; }
+  .game .details { padding: 0; }
+  .game .actions { grid-column: 1 / -1; padding: 0; }
+}
