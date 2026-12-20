@@ -1,6 +1,6 @@
 # Novità
 
-## 0.2.0 (beta)
+## 0.2.0
 
 Prima versione pubblica.
 

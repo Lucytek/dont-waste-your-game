@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Lucytek/dont-waste-your-game/releases/latest"><img src="https://img.shields.io/github/v/release/Lucytek/dont-waste-your-game?label=Scarica&logo=github" alt="Scarica"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows" alt="Windows 10 e 11">
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?logo=dotnet" alt=".NET Framework 4.8">
   <img src="https://img.shields.io/badge/Chromium-123%2B-4285F4?logo=googlechrome&logoColor=white" alt="Chromium 123 o successivo">
@@ -27,8 +28,6 @@
 </p>
 
 ![Finestra del programma](docs/screenshot/programma.png)
-
-> ⚠️ **Versione di prova (beta).** Funziona, ma è giovane: se un negozio cambia le sue pagine, le sue offerte possono sparire finché non viene aggiornata.
 
 ## Cosa fa
 
@@ -52,7 +51,12 @@ Le offerte senza scadenza compaiono solo se pubblicate negli ultimi 7 giorni.
 
 ## Scaricarlo
 
-I file pronti sono nella pagina [**Releases**](https://github.com/Lucytek/dont-waste-your-game/releases).
+| Cosa vuoi | File da scaricare | Dove funziona |
+|---|---|---|
+| **Programma** da aprire quando vuoi | [`DontWasteYourGame.exe`](https://github.com/Lucytek/dont-waste-your-game/releases/latest/download/DontWasteYourGame.exe) | Windows 10 e 11 |
+| **Estensione** che ti avvisa nel browser | [`DontWasteYourGame-estensione.zip`](https://github.com/Lucytek/dont-waste-your-game/releases/latest/download/DontWasteYourGame-estensione.zip) | Opera, Opera GX, Chrome, Edge e altri browser basati su Chromium 123 o successivo |
+
+Puoi usarne uno solo o tutti e due. Tutte le versioni sono nella pagina [**Releases**](https://github.com/Lucytek/dont-waste-your-game/releases).
 
 ### Programma
 
@@ -147,9 +151,9 @@ Don't Waste Your Game non è collegato né approvato da Epic Games, Valve, GOG, 
 - **Claimed games** can be hidden, and are shared between the program and the extension once you have opened the program.
 - **Private:** data stays on your PC, no account and no tracking.
 
-**Download** both from [Releases](https://github.com/Lucytek/dont-waste-your-game/releases). If Windows SmartScreen appears, click *More info → Run anyway* (the app is not code-signed). To load the extension, turn on developer mode in `opera://extensions` or `chrome://extensions`, choose *Load unpacked* and pick the `extension` folder.
+**Download** the program (`DontWasteYourGame.exe`) and the extension (`DontWasteYourGame-estensione.zip`) from [Releases](https://github.com/Lucytek/dont-waste-your-game/releases/latest). If Windows SmartScreen appears, click *More info → Run anyway* (the app is not code-signed). To load the extension, turn on developer mode in `opera://extensions` or `chrome://extensions`, choose *Load unpacked* and pick the `extension` folder.
 
-⚠️ Beta. MIT licensed, provided "as is". Some offers come from GamerPower.com. Not affiliated with any of the stores mentioned.
+MIT licensed, provided "as is". Some offers come from GamerPower.com. Not affiliated with any of the stores mentioned.
 
 ---
 
