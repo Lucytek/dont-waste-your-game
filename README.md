@@ -56,7 +56,7 @@ Le offerte senza scadenza compaiono solo se pubblicate negli ultimi 7 giorni.
 | **Programma** da aprire quando vuoi | [`DontWasteYourGame.exe`](https://github.com/Lucytek/dont-waste-your-game/releases/latest/download/DontWasteYourGame.exe) | Windows 10 e 11 |
 | **Estensione** che ti avvisa nel browser | [`DontWasteYourGame-estensione.zip`](https://github.com/Lucytek/dont-waste-your-game/releases/latest/download/DontWasteYourGame-estensione.zip) | Opera, Opera GX, Chrome, Edge e altri browser basati su Chromium 123 o successivo |
 
-Puoi usarne uno solo o tutti e due. Tutte le versioni sono nella pagina [**Releases**](https://github.com/Lucytek/dont-waste-your-game/releases).
+Puoi usarne uno solo o tutti e due. Quando esce una nuova versione il programma te lo dice all'apertura; l'estensione va aggiornata a mano. Tutte le versioni sono nella pagina [**Releases**](https://github.com/Lucytek/dont-waste-your-game/releases).
 
 ### Programma
 
@@ -86,6 +86,7 @@ Il collegamento usa il [native messaging](https://developer.chrome.com/docs/exte
 
 - I dati restano sul tuo PC: quelli del programma in `%LOCALAPPDATA%\DontWasteYourGame`, quelli dell'estensione nel browser.
 - L'estensione interroga i negozi senza inviare i cookie, quindi senza il tuo account.
+- All'apertura il programma chiede a GitHub qual è l'ultima versione, senza inviare altri dati.
 - Nessuna statistica, nessun account da creare.
 
 ## Compilarlo dal codice
@@ -111,6 +112,7 @@ L'estensione non va compilata. Per i suoi test avvia un server locale nella cart
 | `app/src/DontWasteYourGame/Games/Launchers.cs` | Nomi e ordine dei launcher |
 | `app/src/DontWasteYourGame/Games/SavedData.cs`, `JsonFile.cs` | Offerte salvate sul PC |
 | `app/src/DontWasteYourGame/Games/ClaimStore.cs` | Giochi già presi, condivisi con l'estensione |
+| `app/src/DontWasteYourGame/Updates/UpdateCheck.cs` | Controllo di una nuova versione su GitHub |
 | `app/src/DontWasteYourGame/BrowserLink/` | Collegamento con l'estensione |
 | `app/src/DontWasteYourGame/Window/MainViewModel.cs`, `MainWindow.xaml` | Contenuto e aspetto della finestra |
 | `app/src/DontWasteYourGame/Window/Theme.xaml`, `Logo.xaml`, `LauncherLogos.xaml` | Colori, logo e marchi dei launcher |
@@ -149,6 +151,7 @@ Don't Waste Your Game non è collegato né approvato da Epic Games, Valve, GOG, 
 - **Browser extension** for Opera, Opera GX, Chrome, Edge and other Chromium browsers (123+): it notifies you when you open the browser.
 - **Expiring first:** the next offer to end is on top, with the time left on its last day.
 - **Claimed games** can be hidden, and are shared between the program and the extension once you have opened the program.
+- **Update notice:** the program tells you when a new version is available on GitHub.
 - **Private:** data stays on your PC, no account and no tracking.
 
 **Download** the program (`DontWasteYourGame.exe`) and the extension (`DontWasteYourGame-estensione.zip`) from [Releases](https://github.com/Lucytek/dont-waste-your-game/releases/latest). If Windows SmartScreen appears, click *More info → Run anyway* (the app is not code-signed). To load the extension, turn on developer mode in `opera://extensions` or `chrome://extensions`, choose *Load unpacked* and pick the `extension` folder.

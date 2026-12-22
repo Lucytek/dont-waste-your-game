@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Threading;
 
@@ -14,7 +15,7 @@ public partial class MainWindow : System.Windows.Window
         InitializeComponent();
         DataContext = viewModel;
         SourceInitialized += (_, _) => TitleBar.Paint(this, ((SolidColorBrush)FindResource("SurfaceBrush")).Color);
-        Loaded += async (_, _) => await viewModel.RefreshAsync();
+        Loaded += async (_, _) => await Task.WhenAll(viewModel.RefreshAsync(), viewModel.CheckNewVersionAsync());
         _timer.Tick += async (_, _) => await viewModel.KeepFreshAsync();
         _timer.Start();
     }

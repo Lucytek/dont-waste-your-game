@@ -1,5 +1,10 @@
 # Novità
 
+## 0.2.1
+
+- All'apertura il programma controlla se è uscita una nuova versione: se c'è, compare un avviso in alto con il pulsante per scaricarla.
+- L'estensione cambia solo il numero di versione.
+
 ## 0.2.0
 
 Prima versione pubblica.

@@ -212,6 +212,17 @@
 
     <!-- Giochi -->
     <DockPanel Grid.Column="1">
+      <!-- Avviso di una nuova versione del programma -->
+      <Border DockPanel.Dock="Top" Margin="28,20,28,0" Padding="16,10,10,10" CornerRadius="10"
+              Background="{StaticResource SelectedBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1"
+              Visibility="{Binding HasNewVersion, Converter={StaticResource VisibleIf}}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Scarica" Command="{Binding OpenDownloadPage}" MinWidth="96"
+                  Style="{StaticResource PrimaryButton}" AutomationProperties.Name="Scarica la nuova versione" />
+          <TextBlock Text="{Binding NewVersionText}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"
+                     Margin="0,0,16,0" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
+      </Border>
       <DockPanel DockPanel.Dock="Top" Margin="28,20,28,18">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <CheckBox Content="Mostra già presi" IsChecked="{Binding ShowClaimed}" VerticalAlignment="Center" Margin="0,0,18,0" />

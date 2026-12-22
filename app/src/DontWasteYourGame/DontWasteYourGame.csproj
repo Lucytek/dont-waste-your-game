@@ -10,7 +10,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <!-- Altrimenti nell'eseguibile resterebbe scritta la cartella del PC su cui è stato compilato. -->
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Authors>Lucytek</Authors>
     <Company>Lucytek</Company>
     <Product>Don't Waste Your Game</Product>

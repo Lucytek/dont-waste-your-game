@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Don't Waste Your Game",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnl7GOr29UDI0sscEiGUo7ayk870vayxfuv06Zy7nVsoIds3Pzj6ldQvGWayvy1s5ZGeiWbu+EXTM6utItFu1ljLHHG0Ut8Hu4OVqgUBLFZSWco7ii1kj9ruMqZ/lKO7i9KCgS2/z7Il9ExpjYrt8c/kaiEk0XqpjatIKlfnsWlm6JigjgwPd9DGmZhHPqGf/qzkE+rWnz3BUP08aAQ1bKZ2046/G1+iX7BMJ0El7bf082IWeISOIlw+jVJtRpzKFSpiTbN4XNBQbQwl2iaJvLGfED/nRwR+qnYEa2M/5ujx21PJONC8RXPnf0HvQoL5dKMOWrva/YO6rU7tMlqbXxQIDAQAB",
   "author": "Lucytek",
   "description": "Ti avvisa ogni giorno dei giochi che puoi riscattare gratis su Epic, Steam, GOG e altri negozi.",

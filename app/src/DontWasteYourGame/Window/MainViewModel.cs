@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using DontWasteYourGame.Games;
+using DontWasteYourGame.Updates;
 
 namespace DontWasteYourGame.Window;
 
@@ -52,12 +53,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _selectedName = AllGames;
     private bool _showClaimed;
     private string? _problem;
+    private Version? _newVersion;
 
     public MainViewModel(GameLibrary library)
     {
         _library = library;
         Refresh = new Command(async () => await RefreshAsync());
         OpenGamerPower = new Command(() => Browser.Open("https://www.gamerpower.com"));
+        OpenDownloadPage = new Command(() => Browser.Open(UpdateCheck.DownloadPage));
         Update();
     }
 
@@ -65,6 +68,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public ICommand Refresh { get; }
     public ICommand OpenGamerPower { get; }
+    public ICommand OpenDownloadPage { get; }
 
     public ObservableCollection<LauncherTab> Tabs { get; } = [];
     public IReadOnlyList<LauncherGroup> Groups { get; private set; } = [];
@@ -88,6 +92,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string Status => _problem ?? (_library.LastUpdate is { } time
         ? $"Ultimo controllo: {time.LocalDateTime:dd/MM HH:mm}"
         : "");
+
+    public bool HasNewVersion => _newVersion != null;
+    public string NewVersionText => $"È uscita la versione {_newVersion}. Tu hai la {UpdateCheck.CurrentVersion}.";
 
     public LauncherTab? SelectedTab
     {
@@ -132,6 +139,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         if (_library.LastUpdate is { } last && DateTimeOffset.Now - last < MaxAge) Update();
         else await RefreshAsync();
+    }
+
+    /// <summary>Mostra l'avviso in alto se c'è una nuova versione del programma.</summary>
+    public async Task CheckNewVersionAsync()
+    {
+        _newVersion = await UpdateCheck.FindNewVersionAsync();
+        if (HasNewVersion) Update();
     }
 
     /// <summary>Da chiamare quando l'estensione del browser ha cambiato i giochi già presi.</summary>
